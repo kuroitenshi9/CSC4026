@@ -1,0 +1,55 @@
+%Ewa Bielawska 2025130909
+
+% used those tutorials:
+% Morphological erosion and dilation: https://www.youtube.com/watch?v=yM0tqRhpxoM
+% Morphological opening and closing: https://www.youtube.com/watch?v=E_vU1Wd7Ks8
+
+filename = '/Users/ebi/Desktop/Studia/dongguk/4 sem/Vision/week 2 /cat.jpg';
+img = imread(filename);
+figure;
+imshow(img);
+title('Original image')
+
+SE = [false true false; true true true; false true false];
+figure;
+imshow(SE);
+title('SE I used');
+
+% Dilated Img
+dilatedImg = imdilate(img, SE);  % image = morphologicaloperation(Input mask, Structural Element)
+figure;
+imshow(dilatedImg);
+title('Dilated Image');
+
+% Eroded Img
+erodedImg = imerode(img, SE);
+figure;
+imshow(erodedImg);
+title('Eroded Image');
+
+%opening erosion+dilation #for smooting edges of segmented img
+openedImg = imopen(img, SE);
+figure;
+imshow(openedImg);
+title('Opened Image');
+
+% E+D Img
+edImg = imdilate(erodedImg, SE);
+figure;
+imshow(edImg);
+title('Eroded and then Dilated Image');
+
+%closing dilation+erosion (reverse to opening)
+closedImg = imclose(img, SE);
+figure;
+imshow(closedImg);
+title('Closed Image');
+
+% D+E Img
+deImg = imerode(dilatedImg, SE);
+figure;
+imshow(deImg);
+title('Dilated and then Eroded Image');
+
+filename = "9-19homework.mat";
+save(filename)
